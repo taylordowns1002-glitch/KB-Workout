@@ -10,440 +10,356 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body {
-    background:#080c0a; color:#f0ede8;
-    font-family:'DM Sans',sans-serif; font-weight:300;
-    overscroll-behavior:none; overflow-x:hidden;
-  }
-  input { -webkit-appearance:none; }
-  button { -webkit-appearance:none; }
+  body { background:#080c0a; color:#f0ede8; font-family:'DM Sans',sans-serif; font-weight:300; overscroll-behavior:none; overflow-x:hidden; }
+  input { -webkit-appearance:none; } button { -webkit-appearance:none; }
   ::-webkit-scrollbar { display:none; }
-
   .app { max-width:430px; margin:0 auto; min-height:100vh; position:relative; }
-
-  /* status bar */
   .status-bar { height:44px; }
-
-  /* header */
   .header { padding:0 20px 16px; }
   .header-top { display:flex; justify-content:space-between; align-items:flex-start; }
-  .header-eyebrow {
-    font-family:'DM Mono',monospace; font-size:11px; color:#3d4d3a;
-    letter-spacing:.25em; text-transform:uppercase; margin-bottom:4px;
-  }
-  .header-title {
-    font-family:'Bebas Neue',cursive; font-size:38px; line-height:1;
-  }
-  .header-title .accent { }
-
-  /* week widget */
-  .week-widget {
-    background:rgba(255,255,255,.04); border-radius:12px;
-    padding:8px 12px; border:1px solid rgba(255,255,255,.08); text-align:center;
-  }
-  .week-label {
-    font-family:'DM Mono',monospace; font-size:9px; color:#3d4d3a;
-    letter-spacing:.2em; text-transform:uppercase;
-  }
+  .header-eyebrow { font-family:'DM Mono',monospace; font-size:11px; color:#3d4d3a; letter-spacing:.25em; text-transform:uppercase; margin-bottom:4px; }
+  .header-title { font-family:'Bebas Neue',cursive; font-size:38px; line-height:1; }
+  .week-widget { background:rgba(255,255,255,.04); border-radius:12px; padding:8px 12px; border:1px solid rgba(255,255,255,.08); text-align:center; }
+  .week-label { font-family:'DM Mono',monospace; font-size:9px; color:#3d4d3a; letter-spacing:.2em; text-transform:uppercase; }
   .week-controls { display:flex; align-items:center; gap:8px; margin-top:4px; }
-  .week-btn {
-    background:none; border:none; color:#5e7a5a; cursor:pointer;
-    font-size:18px; line-height:1; padding:0 2px;
-  }
+  .week-btn { background:none; border:none; color:#5e7a5a; cursor:pointer; font-size:18px; line-height:1; padding:0 2px; }
   .week-num { font-family:'Bebas Neue',cursive; font-size:24px; line-height:1; }
-  .week-of {
-    font-family:'DM Mono',monospace; font-size:9px; color:#2a3a28; letter-spacing:.1em;
-  }
-
-  /* progress */
+  .week-of { font-family:'DM Mono',monospace; font-size:9px; color:#2a3a28; letter-spacing:.1em; }
+  .shuffle-badge { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.15em; text-transform:uppercase; padding:3px 8px; border-radius:6px; margin-top:4px; display:inline-block; }
   .progress-row { display:flex; justify-content:space-between; margin-bottom:6px; margin-top:16px; }
   .progress-text { font-family:'DM Mono',monospace; font-size:11px; color:#3d4d3a; }
   .progress-done { font-family:'DM Mono',monospace; font-size:11px; }
-  .progress-track {
-    height:4px; background:rgba(255,255,255,.06); border-radius:2px; overflow:hidden;
-  }
-  .progress-fill {
-    height:100%; border-radius:2px; transition:width .3s ease;
-  }
-
-  /* day selector */
-  .day-scroll {
-    display:flex; padding:0 12px; gap:6px;
-    overflow-x:auto; margin-bottom:20px;
-    -webkit-overflow-scrolling:touch;
-  }
-  .day-btn {
-    flex-shrink:0; width:52px; height:62px; border-radius:14px;
-    border:2px solid transparent;
-    background:rgba(255,255,255,.03); cursor:pointer;
-    display:flex; flex-direction:column; align-items:center;
-    justify-content:center; gap:4px; transition:all .2s;
-  }
-  .day-btn-label {
-    font-family:'DM Mono',monospace; font-size:10px;
-    letter-spacing:.1em;
-  }
+  .progress-track { height:4px; background:rgba(255,255,255,.06); border-radius:2px; overflow:hidden; }
+  .progress-fill { height:100%; border-radius:2px; transition:width .3s ease; }
+  .day-scroll { display:flex; padding:0 12px; gap:6px; overflow-x:auto; margin-bottom:20px; -webkit-overflow-scrolling:touch; }
+  .day-btn { flex-shrink:0; width:52px; height:62px; border-radius:14px; border:2px solid transparent; background:rgba(255,255,255,.03); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; transition:all .2s; }
+  .day-btn-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.1em; }
   .day-dot { width:6px; height:6px; border-radius:50%; }
-  .day-today {
-    font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.05em;
-  }
-
-  /* badge */
-  .badge {
-    display:inline-block; font-family:'DM Mono',monospace; font-size:11px;
-    padding:5px 12px; border-radius:6px; letter-spacing:.15em;
-    text-transform:uppercase; margin:0 20px 16px;
-    border:1px solid transparent;
-  }
-
-  /* tabs */
-  .tabs {
-    display:flex; margin:0 20px 20px;
-    background:rgba(255,255,255,.04); border-radius:12px;
-    padding:3px; border:1px solid rgba(255,255,255,.06);
-  }
-  .tab-btn {
-    flex:1; padding:10px 0; border-radius:10px; border:none;
-    background:transparent; font-family:'DM Sans',sans-serif;
-    font-size:14px; cursor:pointer; transition:all .2s;
-    border-bottom:2px solid transparent;
-  }
-
-  /* section label */
-  .section-label {
-    font-family:'DM Mono',monospace; font-size:10px; color:#3d4d3a;
-    letter-spacing:.25em; text-transform:uppercase; margin-bottom:12px;
-  }
-
-  /* exercise row */
-  .ex-row {
-    display:flex; align-items:flex-start; gap:14px;
-    padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06);
-    cursor:pointer; transition:opacity .2s;
-  }
+  .day-today { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:.05em; }
+  .badge { display:inline-block; font-family:'DM Mono',monospace; font-size:11px; padding:5px 12px; border-radius:6px; letter-spacing:.15em; text-transform:uppercase; margin:0 20px 16px; border:1px solid transparent; }
+  .tabs { display:flex; margin:0 20px 20px; background:rgba(255,255,255,.04); border-radius:12px; padding:3px; border:1px solid rgba(255,255,255,.06); }
+  .tab-btn { flex:1; padding:10px 0; border-radius:10px; border:none; background:transparent; font-family:'DM Sans',sans-serif; font-size:14px; cursor:pointer; transition:all .2s; border-bottom:2px solid transparent; }
+  .section-label { font-family:'DM Mono',monospace; font-size:10px; color:#3d4d3a; letter-spacing:.25em; text-transform:uppercase; margin-bottom:12px; }
+  .ex-row { display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.06); cursor:pointer; transition:opacity .2s; }
   .ex-row.done { opacity:.4; }
-  .checkbox {
-    width:26px; height:26px; border-radius:8px; flex-shrink:0;
-    margin-top:1px; display:flex; align-items:center; justify-content:center;
-    transition:all .2s;
-  }
-  .ex-name {
-    font-family:'DM Sans',sans-serif; font-weight:500;
-    font-size:15px; color:#f0ede8; line-height:1.3;
-  }
+  .checkbox { width:26px; height:26px; border-radius:8px; flex-shrink:0; margin-top:1px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+  .ex-name { font-family:'DM Sans',sans-serif; font-weight:500; font-size:15px; color:#f0ede8; line-height:1.3; }
   .ex-row.done .ex-name { text-decoration:line-through; color:#555; }
   .ex-meta { display:flex; gap:10px; margin-top:5px; flex-wrap:wrap; align-items:center; }
-  .ex-sets {
-    font-family:'DM Mono',monospace; font-size:12px;
-    padding:2px 8px; border-radius:4px;
-  }
+  .ex-sets { font-family:'DM Mono',monospace; font-size:12px; padding:2px 8px; border-radius:4px; }
   .ex-rest { font-family:'DM Mono',monospace; font-size:12px; color:#5e7a5a; }
   .ex-note { font-family:'DM Mono',monospace; font-size:11px; color:#3dbf8a; margin-top:4px; }
-  .ex-target {
-    font-family:'DM Mono',monospace; font-size:10px; color:#3d4d3a;
-    text-align:right; flex-shrink:0; text-transform:uppercase;
-    letter-spacing:.08em; max-width:90px; line-height:1.4; margin-top:3px;
-  }
-
-  /* WOD header card */
-  .wod-card {
-    border-radius:16px; padding:16px 18px; margin-bottom:16px;
-  }
-  .wod-format {
-    font-family:'DM Mono',monospace; font-size:10px; color:#3d4d3a;
-    letter-spacing:.25em; text-transform:uppercase; margin-bottom:4px;
-  }
-  .wod-name {
-    font-family:'Bebas Neue',cursive; font-size:32px;
-    line-height:1; margin-bottom:6px; letter-spacing:.05em;
-  }
+  .ex-target { font-family:'DM Mono',monospace; font-size:10px; color:#3d4d3a; text-align:right; flex-shrink:0; text-transform:uppercase; letter-spacing:.08em; max-width:90px; line-height:1.4; margin-top:3px; }
+  .wod-card { border-radius:16px; padding:16px 18px; margin-bottom:16px; }
+  .wod-format { font-family:'DM Mono',monospace; font-size:10px; color:#3d4d3a; letter-spacing:.25em; text-transform:uppercase; margin-bottom:4px; }
+  .wod-name { font-family:'Bebas Neue',cursive; font-size:32px; line-height:1; margin-bottom:6px; letter-spacing:.05em; }
   .wod-rx { font-family:'DM Mono',monospace; font-size:11px; color:#5e7a5a; }
-
-  /* timer */
-  .timer-block {
-    background:rgba(0,0,0,.3); border-radius:16px; padding:20px; margin-bottom:20px;
-  }
-  .timer-display {
-    text-align:center; margin-bottom:16px;
-  }
-  .timer-num {
-    font-family:'Bebas Neue',cursive; font-size:72px;
-    line-height:1; letter-spacing:.04em; transition:color .3s;
-  }
-  .timer-label {
-    font-family:'DM Mono',monospace; font-size:11px; color:#5e7a5a;
-    letter-spacing:.2em; text-transform:uppercase; margin-top:4px;
-  }
-  .timer-track {
-    height:4px; background:rgba(255,255,255,.08);
-    border-radius:2px; margin-bottom:16px; overflow:hidden;
-  }
+  .timer-block { background:rgba(0,0,0,.3); border-radius:16px; padding:20px; margin-bottom:20px; }
+  .timer-display { text-align:center; margin-bottom:16px; }
+  .timer-num { font-family:'Bebas Neue',cursive; font-size:72px; line-height:1; letter-spacing:.04em; transition:color .3s; }
+  .timer-label { font-family:'DM Mono',monospace; font-size:11px; color:#5e7a5a; letter-spacing:.2em; text-transform:uppercase; margin-top:4px; }
+  .timer-track { height:4px; background:rgba(255,255,255,.08); border-radius:2px; margin-bottom:16px; overflow:hidden; }
   .timer-fill { height:100%; border-radius:2px; transition:width 1s linear; }
   .timer-btns { display:flex; gap:10px; }
-  .timer-start {
-    flex:1; padding:13px 0; border-radius:12px; border:none;
-    font-family:'Bebas Neue',cursive; font-size:18px;
-    letter-spacing:.1em; cursor:pointer; transition:all .2s;
-  }
-  .timer-reset {
-    padding:13px 18px; border-radius:12px;
-    border:1px solid rgba(255,255,255,.12); background:transparent;
-    color:#555; font-family:'Bebas Neue',cursive;
-    font-size:18px; letter-spacing:.1em; cursor:pointer;
-  }
-
-  /* WOD move */
-  .move-row {
-    display:flex; align-items:center; gap:14px;
-    padding:13px 0; border-bottom:1px solid rgba(255,255,255,.06);
-    cursor:pointer; transition:opacity .2s;
-  }
+  .timer-start { flex:1; padding:13px 0; border-radius:12px; border:none; font-family:'Bebas Neue',cursive; font-size:18px; letter-spacing:.1em; cursor:pointer; transition:all .2s; }
+  .timer-reset { padding:13px 18px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:transparent; color:#555; font-family:'Bebas Neue',cursive; font-size:18px; letter-spacing:.1em; cursor:pointer; }
+  .move-row { display:flex; align-items:center; gap:14px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.06); cursor:pointer; transition:opacity .2s; }
   .move-row.done { opacity:.4; }
-  .move-reps {
-    font-family:'Bebas Neue',cursive; font-size:22px;
-    line-height:1; min-width:44px; flex-shrink:0;
-  }
-  .move-name {
-    font-family:'DM Sans',sans-serif; font-size:15px;
-    color:#d0cfc9; line-height:1.3; flex:1;
-  }
+  .move-reps { font-family:'Bebas Neue',cursive; font-size:22px; line-height:1; min-width:44px; flex-shrink:0; }
+  .move-name { font-family:'DM Sans',sans-serif; font-size:15px; color:#d0cfc9; line-height:1.3; flex:1; }
   .move-row.done .move-name { text-decoration:line-through; color:#555; }
-  .move-weight {
-    font-family:'DM Mono',monospace; font-size:11px; color:#5e7a5a; margin-top:2px;
-  }
-
-  /* score */
+  .move-weight { font-family:'DM Mono',monospace; font-size:11px; color:#5e7a5a; margin-top:2px; }
   .score-section { margin-top:24px; }
   .score-row { display:flex; gap:10px; }
-  .score-input {
-    flex:1; padding:13px 16px; border-radius:12px;
-    border:1px solid rgba(255,255,255,.1);
-    background:rgba(255,255,255,.04); color:#f0ede8;
-    font-family:'DM Mono',monospace; font-size:14px; outline:none;
-  }
-  .score-save {
-    padding:13px 20px; border-radius:12px; border:none;
-    font-family:'Bebas Neue',cursive; font-size:16px;
-    letter-spacing:.1em; cursor:pointer; transition:background .3s; flex-shrink:0;
-    color:#000;
-  }
-
-  /* go to wod button */
-  .goto-wod {
-    width:100%; margin-top:24px; padding:15px 0; border-radius:14px;
-    font-family:'Bebas Neue',cursive; font-size:20px; letter-spacing:.12em;
-    cursor:pointer; display:flex; align-items:center;
-    justify-content:center; gap:10px;
-  }
-
-  /* rest day */
-  .rest-screen {
-    flex:1; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; padding:60px 40px;
-  }
-  .rest-icon {
-    width:80px; height:80px; border-radius:50%;
-    border:2px solid rgba(255,255,255,.08);
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:24px; font-size:36px;
-  }
-  .rest-title {
-    font-family:'Bebas Neue',cursive; font-size:36px;
-    color:#3d4d3a; letter-spacing:.1em; margin-bottom:8px;
-  }
-  .rest-text {
-    font-family:'DM Mono',monospace; font-size:13px; color:#2a3a28;
-    text-align:center; line-height:1.8;
-  }
-
-  /* content padding */
+  .score-input { flex:1; padding:13px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); color:#f0ede8; font-family:'DM Mono',monospace; font-size:14px; outline:none; }
+  .score-save { padding:13px 20px; border-radius:12px; border:none; font-family:'Bebas Neue',cursive; font-size:16px; letter-spacing:.1em; cursor:pointer; transition:background .3s; flex-shrink:0; color:#000; }
+  .goto-wod { width:100%; margin-top:24px; padding:15px 0; border-radius:14px; font-family:'Bebas Neue',cursive; font-size:20px; letter-spacing:.12em; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .rest-screen { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 40px; }
+  .rest-icon { width:80px; height:80px; border-radius:50%; border:2px solid rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; margin-bottom:24px; font-size:36px; }
+  .rest-title { font-family:'Bebas Neue',cursive; font-size:36px; color:#3d4d3a; letter-spacing:.1em; margin-bottom:8px; }
+  .rest-text { font-family:'DM Mono',monospace; font-size:13px; color:#2a3a28; text-align:center; line-height:1.8; }
   .content { padding-bottom:60px; }
   .pad { padding:0 20px; }
+  .new-week-banner { margin:0 20px 16px; padding:12px 16px; border-radius:12px; background:rgba(184,212,74,.1); border:1px solid rgba(184,212,74,.3); display:flex; align-items:center; gap:10px; }
+  .new-week-text { font-family:'DM Mono',monospace; font-size:11px; color:#b8d44a; letter-spacing:.1em; line-height:1.5; }
 </style>
 </head>
 <body>
-<div class="app" id="app">
-  <div class="status-bar"></div>
-  <!-- rendered by JS -->
-</div>
+<div class="app" id="app"><div class="status-bar"></div></div>
 
 <script>
-// ─── DATA ────────────────────────────────────────────────────────────────────
-const WORKOUTS = {
-  0: {
-    day:"MON", title:"PUSH", subtitle:"Shoulder Priority",
-    badge:"Delts · Chest · Triceps", color:"#b8d44a",
-    strength:[
-      {id:"p1",name:"KB Strict Press (Single Arm)",sets:"5 × 5 ea.",rest:"90s",target:"Anterior + Medial Delt",note:"PRIORITY — pack shoulder, vertical forearm"},
-      {id:"p2",name:"KB Push Press (Double KB)",sets:"4 × 6",rest:"90s",target:"Delt + Tricep + Trap",note:"Use leg drive to overload"},
-      {id:"p3",name:"KB Lateral Raise (slow)",sets:"4 × 12 ea.",rest:"45s",target:"Medial Delt",note:"LIGHT — strict slow tempo, 16–20 kg"},
-      {id:"p4",name:"KB Upright Row",sets:"3 × 12",rest:"60s",target:"Medial Delt + Trap",note:"Wide pull, elbows high"},
-      {id:"p5",name:"KB Floor Press (Double KB)",sets:"4 × 8",rest:"75s",target:"Chest + Tricep",note:"Pause 1s at bottom"},
-      {id:"p6",name:"KB Tricep Overhead Extension",sets:"3 × 12",rest:"45s",target:"Tricep Long Head",note:"Hold by horns, elbows in"},
-    ],
-    wod:{
-      format:"AMRAP 15 MIN", name:"IRON SHOULDERS",
-      rx:"RX: 24/16 kg · Goal: 4–5 rounds",
-      secs:900,
-      moves:[
-        {id:"w1",reps:"5 ea.",name:"KB Push Press",weight:"24 kg"},
-        {id:"w2",reps:"10 ea.",name:"KB Lateral Raises",weight:"16 kg"},
-        {id:"w3",reps:"15",name:"KB Push-Ups (hands on handles)",weight:"BW"},
-        {id:"w4",reps:"20",name:"KB Swings",weight:"32 kg"},
-      ]
-    }
-  },
-  1: {
-    day:"TUE", title:"PULL", subtitle:"Lat Width Priority",
-    badge:"Back · Rear Delts · Biceps", color:"#3dbf8a",
-    strength:[
-      {id:"q1",name:"Weighted Pull-Up (KB on belt)",sets:"5 × 5–6",rest:"120s",target:"Lats + Teres Major",note:"PRIORITY — wide grip, full ROM"},
-      {id:"q2",name:"KB Single-Arm Row",sets:"4 × 10 ea.",rest:"75s",target:"Mid Back + Lat",note:"Pull to hip"},
-      {id:"q3",name:"KB High Pull (Double KB)",sets:"4 × 8",rest:"75s",target:"Rear Delt + Upper Back",note:"Elbows flare wide"},
-      {id:"q4",name:"KB Halo",sets:"3 × 15",rest:"45s",target:"Rear Delt + Rotator Cuff",note:"Slow controlled circles"},
-      {id:"q5",name:"KB Hammer Curl (Single Arm)",sets:"3 × 12 ea.",rest:"45s",target:"Bicep + Brachialis",note:"3 sec eccentric"},
-      {id:"q6",name:"KB Zottman Curl",sets:"3 × 10 ea.",rest:"45s",target:"Full Bicep + Forearm",note:"Curl up, rotate, lower pronated"},
-    ],
-    wod:{
-      format:"EMOM 20 MIN", name:"WIDE BACK",
-      rx:"4 rounds of 4-exercise rotation",
-      secs:1200,
-      moves:[
-        {id:"w1",reps:"Min 1:",name:"10 KB Swings (high pull) @ 32 kg",weight:""},
-        {id:"w2",reps:"Min 2:",name:"8 Pull-Ups (strict or kipping)",weight:""},
-        {id:"w3",reps:"Min 3:",name:"12 KB Single-Arm Rows (6 ea.) @ 28 kg",weight:""},
-        {id:"w4",reps:"Min 4:",name:"15 KB High Pulls @ 24 kg",weight:""},
-      ]
-    }
-  },
-  2: {
-    day:"WED", title:"LOWER", subtitle:"KB Legs + Metcon",
-    badge:"Quads · Hamstrings · Glutes", color:"#e07a1a",
-    strength:[
-      {id:"r1",name:"KB Deadlift (Double KB)",sets:"5 × 5",rest:"120s",target:"Full Posterior Chain",note:"PRIORITY — drive floor away, brace hard"},
-      {id:"r2",name:"KB Goblet Squat",sets:"4 × 10",rest:"90s",target:"Quads + Glutes",note:"Full depth, chest up"},
-      {id:"r3",name:"KB Single Leg RDL",sets:"3 × 8 ea.",rest:"75s",target:"Hamstrings + Glutes",note:"Big stretch at bottom"},
-      {id:"r4",name:"KB Lateral Lunge (alternating)",sets:"3 × 10 ea.",rest:"60s",target:"Glutes + Hip Abductors",note:"Builds hip width"},
-      {id:"r5",name:"KB Swing (Russian, heavy)",sets:"4 × 15",rest:"60s",target:"Glutes + Hamstrings",note:"Explosive hip drive"},
-      {id:"r6",name:"KB Calf Raise",sets:"4 × 20",rest:"30s",target:"Gastrocnemius",note:"Stand on plate, full ROM"},
-    ],
-    wod:{
-      format:"FOR TIME — 5 ROUNDS", name:"THUNDER LEGS",
-      rx:"Target: sub 18 min",
-      secs:1500,
-      moves:[
-        {id:"w1",reps:"12",name:"KB Swings",weight:"40 kg"},
-        {id:"w2",reps:"10",name:"KB Goblet Squats",weight:"32 kg"},
-        {id:"w3",reps:"8 ea.",name:"KB Lateral Lunges",weight:"24 kg"},
-        {id:"w4",reps:"6",name:"KB Deadlifts",weight:"44 kg"},
-      ]
-    }
-  },
-  3: null,
-  4: {
-    day:"FRI", title:"FULL BODY", subtitle:"KB Complex Day",
-    badge:"Total Body · Hypertrophy", color:"#d44a2a",
-    strength:[
-      {id:"s1",name:"KB Turkish Get-Up (TGU)",sets:"5 × 3 ea.",rest:"90s",target:"Full Body + Shoulder Stability",note:"PRIORITY — slow, eye on bell"},
-      {id:"s2",name:"KB Clean + Press (Single Arm)",sets:"5 × 5 ea.",rest:"75s",target:"Full Chain: Hips to Shoulder",note:"No pause between clean and press"},
-      {id:"s3",name:"KB Snatch (Single Arm)",sets:"4 × 6 ea.",rest:"75s",target:"Posterior Chain + Shoulder",note:"EXPLOSIVE — punch through at top"},
-      {id:"s4",name:"KB Windmill",sets:"3 × 6 ea.",rest:"60s",target:"Obliques + Shoulder Stability",note:"Narrows waist — key for V-taper"},
-      {id:"s5",name:"KB Renegade Row + Push-Up",sets:"4 × 6 ea.",rest:"75s",target:"Lats + Chest + Core",note:"Row, push-up, row = 1 rep"},
-      {id:"s6",name:"KB Hollow Body Hold (overhead)",sets:"3 × 30s",rest:"30s",target:"Core + Shoulder Endurance",note:"Defines waist line"},
-    ],
-    wod:{
-      format:"AMRAP 18 MIN", name:"THE COMPLEX",
-      rx:"RX: 28/24 kg · Goal: 4+ rounds",
-      secs:1080,
-      moves:[
-        {id:"w1",reps:"3 ea.",name:"KB Snatches",weight:"28 kg"},
-        {id:"w2",reps:"3 ea.",name:"KB Clean + Press",weight:"28 kg"},
-        {id:"w3",reps:"6",name:"KB Swings",weight:"36 kg"},
-        {id:"w4",reps:"6 ea.",name:"Renegade Rows",weight:"24 kg"},
-        {id:"w5",reps:"9",name:"KB Goblet Squats",weight:"28 kg"},
-      ]
-    }
-  },
-  5: {
-    day:"SAT", title:"LONG WOD", subtitle:"Saturday Chipper",
-    badge:"Full Body · Max Burn", color:"#b8d44a",
-    strength:[
-      {id:"t1",name:"KB Windmill",sets:"3 × 8 ea.",rest:"45s",target:"Obliques + Core",note:"Core finisher — after WOD"},
-      {id:"t2",name:"KB Suitcase Carry (30m ea.)",sets:"3 × 30m ea.",rest:"30s",target:"Obliques + Core Stability",note:"Creates waist definition"},
-      {id:"t3",name:"KB Ab Rollout (horns on floor)",sets:"3 × 10",rest:"45s",target:"Upper + Lower Abs",note:"Hollow body at extension"},
-      {id:"t4",name:"Hanging Leg Raise",sets:"3 × 12–15",rest:"30s",target:"Lower Abs",note:"Control the negative"},
-    ],
-    wod:{
-      format:"FOR TIME — CHIPPER", name:"THE DORITO",
-      rx:"Complete in order · Target: sub 30 min",
-      secs:2100,
-      moves:[
-        {id:"w1",reps:"50",name:"KB Swings",weight:"32 kg"},
-        {id:"w2",reps:"40",name:"KB Goblet Squats",weight:"24 kg"},
-        {id:"w3",reps:"30",name:"KB Push Press (15 ea.)",weight:"24 kg"},
-        {id:"w4",reps:"20",name:"Pull-Ups (strict)",weight:"BW"},
-        {id:"w5",reps:"15",name:"KB Clean + Press (ea.)",weight:"24 kg"},
-        {id:"w6",reps:"10",name:"KB Turkish Get-Ups (5 ea.)",weight:"20 kg"},
-        {id:"w7",reps:"5 ea.",name:"KB Snatches",weight:"28 kg"},
-      ]
-    }
-  },
-  6: null,
-};
+// ─── SEEDED RNG ───────────────────────────────────────────────────────────────
+// Deterministic shuffle based on week number so everyone sees same workout per week
+// but it changes each Monday
+function seededRand(seed) {
+  let s = seed;
+  return function() {
+    s = (s * 1664525 + 1013904223) & 0xffffffff;
+    return (s >>> 0) / 0xffffffff;
+  };
+}
 
+function seededShuffle(arr, seed) {
+  const rng = seededRand(seed);
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function seededPick(arr, n, seed) {
+  return seededShuffle(arr, seed).slice(0, n);
+}
+
+// ─── EXERCISE POOLS ───────────────────────────────────────────────────────────
+// Each pool has more exercises than needed — app picks randomly each week
+
+const PUSH_STRENGTH_POOL = [
+  {name:"KB Strict Press (Single Arm)",       sets:"5 × 5 ea.", rest:"90s",  target:"Anterior + Medial Delt",  note:"PRIORITY — pack shoulder, vertical forearm"},
+  {name:"KB Push Press (Double KB)",           sets:"4 × 6",    rest:"90s",  target:"Delt + Tricep + Trap",     note:"Use leg drive to overload"},
+  {name:"KB Lateral Raise (slow)",             sets:"4 × 12 ea.",rest:"45s", target:"Medial Delt",              note:"LIGHT — strict slow tempo 16–20 kg"},
+  {name:"KB Upright Row",                      sets:"3 × 12",   rest:"60s",  target:"Medial Delt + Trap",       note:"Wide pull, elbows high"},
+  {name:"KB Floor Press (Double KB)",          sets:"4 × 8",    rest:"75s",  target:"Chest + Tricep",           note:"Pause 1s at bottom"},
+  {name:"KB Tricep Overhead Extension",        sets:"3 × 12",   rest:"45s",  target:"Tricep Long Head",         note:"Hold by horns, elbows in"},
+  {name:"KB Arnold Press (Single Arm)",        sets:"4 × 10 ea.",rest:"75s", target:"All 3 Delt Heads",         note:"Rotate fully on the way up"},
+  {name:"KB Z-Press (seated floor press)",     sets:"4 × 8",    rest:"90s",  target:"Strict Shoulder Strength", note:"Legs straight, no back support"},
+  {name:"KB Bottoms-Up Press",                 sets:"3 × 6 ea.",rest:"90s",  target:"Shoulder Stability + Delt",note:"KB upside down — ultimate control"},
+  {name:"KB Close-Grip Floor Press",           sets:"3 × 10",   rest:"75s",  target:"Triceps + Inner Chest",    note:"Elbows tight to body"},
+  {name:"KB Single Arm Floor Press",           sets:"4 × 8 ea.",rest:"75s",  target:"Chest + Rotator Cuff",     note:"Anti-rotation challenge"},
+  {name:"KB Push-Up (hands on handles)",       sets:"4 × 15",   rest:"45s",  target:"Chest + Tricep + Core",    note:"Full ROM below floor level"},
+];
+
+const PUSH_WOD_POOL = [
+  { format:"AMRAP 15 MIN", name:"IRON SHOULDERS", rx:"RX: 24/16 kg · Goal: 4–5 rounds", secs:900,
+    moves:[{reps:"5 ea.",name:"KB Push Press",weight:"24 kg"},{reps:"10 ea.",name:"KB Lateral Raises",weight:"16 kg"},{reps:"15",name:"KB Push-Ups (handles)",weight:"BW"},{reps:"20",name:"KB Swings",weight:"32 kg"}]},
+  { format:"EMOM 16 MIN", name:"PRESS FEST", rx:"4 rounds of 4-min rotation · RX: 28 kg", secs:960,
+    moves:[{reps:"Min 1:",name:"8 KB Strict Press ea. arm @ 20 kg",weight:""},{reps:"Min 2:",name:"12 KB Push-Ups (handles)",weight:""},{reps:"Min 3:",name:"10 KB Upright Rows @ 24 kg",weight:""},{reps:"Min 4:",name:"15 KB Lateral Raises @ 16 kg",weight:""}]},
+  { format:"FOR TIME — 4 ROUNDS", name:"SHOULDER FIRE", rx:"Target: sub 16 min", secs:960,
+    moves:[{reps:"10",name:"KB Push Press (ea. arm)",weight:"24 kg"},{reps:"12",name:"KB Floor Press",weight:"32 kg"},{reps:"15",name:"KB Lateral Raises (ea.)",weight:"16 kg"},{reps:"20",name:"KB Swings",weight:"32 kg"}]},
+  { format:"AMRAP 18 MIN", name:"DELT DESTROYER", rx:"RX: 24/20 kg · Goal: 5+ rounds", secs:1080,
+    moves:[{reps:"6",name:"KB Z-Press",weight:"20 kg"},{reps:"8 ea.",name:"KB Arnold Press",weight:"16 kg"},{reps:"10",name:"KB Push-Ups (handles)",weight:"BW"},{reps:"12",name:"KB Upright Rows",weight:"24 kg"}]},
+  { format:"TABATA — 8 ROUNDS", name:"SHOULDERS ONLY", rx:"20s on / 10s off · 4 exercises", secs:960,
+    moves:[{reps:"20s:",name:"KB Strict Press (ea. arm alternating) @ 20 kg",weight:""},{reps:"20s:",name:"KB Lateral Raises @ 12 kg",weight:""},{reps:"20s:",name:"KB Push-Ups (handles)",weight:""},{reps:"20s:",name:"KB Upright Row @ 20 kg",weight:""}]},
+];
+
+const PULL_STRENGTH_POOL = [
+  {name:"Weighted Pull-Up (KB on belt)",       sets:"5 × 5–6",   rest:"120s", target:"Lats + Teres Major",        note:"PRIORITY — wide grip, full ROM"},
+  {name:"KB Single-Arm Row",                   sets:"4 × 10 ea.",rest:"75s",  target:"Mid Back + Lat",            note:"Pull to hip"},
+  {name:"KB High Pull (Double KB)",            sets:"4 × 8",     rest:"75s",  target:"Rear Delt + Upper Back",    note:"Elbows flare wide"},
+  {name:"KB Halo",                             sets:"3 × 15",    rest:"45s",  target:"Rear Delt + Rotator Cuff",  note:"Slow controlled circles"},
+  {name:"KB Hammer Curl (Single Arm)",         sets:"3 × 12 ea.",rest:"45s",  target:"Bicep + Brachialis",        note:"3 sec eccentric"},
+  {name:"KB Zottman Curl",                     sets:"3 × 10 ea.",rest:"45s",  target:"Full Bicep + Forearm",      note:"Curl up, rotate, lower pronated"},
+  {name:"KB Pendlay Row (explosive)",          sets:"4 × 6",     rest:"90s",  target:"Mid Back + Lats",           note:"Dead stop each rep from floor"},
+  {name:"KB Supinated Curl (both arms)",       sets:"3 × 10",    rest:"60s",  target:"Bicep Peak",                note:"Full supination at top"},
+  {name:"KB Chest-Supported Row (on bench)",   sets:"4 × 12",    rest:"75s",  target:"Rhomboids + Mid Trap",      note:"Chest on incline bench, full retraction"},
+  {name:"KB Seal Row (prone on bench)",        sets:"3 × 10 ea.",rest:"75s",  target:"Lats + Rear Delt",          note:"Lie face down, eliminate momentum"},
+  {name:"KB Reverse Curl",                     sets:"3 × 12",    rest:"45s",  target:"Brachialis + Forearm",      note:"Pronated grip, builds forearm thickness"},
+  {name:"KB Face Pull Substitute (Halo + row)",sets:"3 × 12",    rest:"45s",  target:"Rear Delt + External Rotators",note:"Pull to forehead height"},
+];
+
+const PULL_WOD_POOL = [
+  { format:"EMOM 20 MIN", name:"WIDE BACK", rx:"4 rounds of 4-exercise rotation", secs:1200,
+    moves:[{reps:"Min 1:",name:"10 KB Swings (high pull) @ 32 kg",weight:""},{reps:"Min 2:",name:"8 Pull-Ups (strict or kipping)",weight:""},{reps:"Min 3:",name:"12 KB Single-Arm Rows (6 ea.) @ 28 kg",weight:""},{reps:"Min 4:",name:"15 KB High Pulls @ 24 kg",weight:""}]},
+  { format:"FOR TIME — 5 ROUNDS", name:"IRON BACK", rx:"Target: sub 20 min", secs:1200,
+    moves:[{reps:"8",name:"Strict Pull-Ups",weight:"BW"},{reps:"10 ea.",name:"KB Single-Arm Row",weight:"32 kg"},{reps:"12",name:"KB High Pulls",weight:"28 kg"},{reps:"15",name:"KB Halo",weight:"20 kg"}]},
+  { format:"AMRAP 15 MIN", name:"PULL MACHINE", rx:"RX: 28/24 kg · Goal: 5+ rounds", secs:900,
+    moves:[{reps:"5",name:"Strict Pull-Ups",weight:"BW"},{reps:"8 ea.",name:"KB Row",weight:"28 kg"},{reps:"10",name:"KB Hammer Curls",weight:"20 kg"},{reps:"12",name:"KB High Pull",weight:"24 kg"}]},
+  { format:"EMOM 18 MIN", name:"BACK BUILDER", rx:"3 rounds of 6-min cycle", secs:1080,
+    moves:[{reps:"Min 1:",name:"10 Pendlay Rows @ 32 kg",weight:""},{reps:"Min 2:",name:"8 Pull-Ups + 4 Chest-to-Bar",weight:""},{reps:"Min 3:",name:"15 KB High Pulls @ 24 kg",weight:""},{reps:"Min 4:",name:"10 KB Zottman Curls",weight:""},{reps:"Min 5:",name:"12 KB Seal Rows @ 28 kg",weight:""},{reps:"Min 6:",name:"Rest",weight:""}]},
+  { format:"FOR TIME — CHIPPER", name:"THE PULL TOWER", rx:"Complete top to bottom · Sub 25 min", secs:1500,
+    moves:[{reps:"40",name:"KB Swings (high pull) @ 32 kg",weight:""},{reps:"30",name:"KB Single-Arm Rows (ea.)",weight:"28 kg"},{reps:"20",name:"Strict Pull-Ups",weight:"BW"},{reps:"15",name:"KB High Pulls",weight:"24 kg"},{reps:"10 ea.",name:"KB Hammer Curls",weight:"20 kg"}]},
+];
+
+const LOWER_STRENGTH_POOL = [
+  {name:"KB Deadlift (Double KB)",             sets:"5 × 5",     rest:"120s", target:"Full Posterior Chain",     note:"PRIORITY — drive floor away"},
+  {name:"KB Goblet Squat",                     sets:"4 × 10",    rest:"90s",  target:"Quads + Glutes",           note:"Full depth, chest up"},
+  {name:"KB Single Leg RDL",                   sets:"3 × 8 ea.", rest:"75s",  target:"Hamstrings + Glutes",      note:"Big stretch at bottom"},
+  {name:"KB Lateral Lunge (alternating)",      sets:"3 × 10 ea.",rest:"60s",  target:"Glutes + Hip Abductors",   note:"Builds hip width"},
+  {name:"KB Swing (Russian, heavy)",           sets:"4 × 15",    rest:"60s",  target:"Glutes + Hamstrings",      note:"Explosive hip drive"},
+  {name:"KB Calf Raise",                       sets:"4 × 20",    rest:"30s",  target:"Gastrocnemius",            note:"Stand on plate, full ROM"},
+  {name:"KB Front Squat (Double KB)",          sets:"4 × 8",     rest:"90s",  target:"Quads + Core",             note:"KBs racked on chest, elbows high"},
+  {name:"KB Step-Up (alternating)",            sets:"3 × 10 ea.",rest:"60s",  target:"Quads + Glutes",           note:"Knee-height box, drive through heel"},
+  {name:"KB Bulgarian Split Squat",            sets:"3 × 8 ea.", rest:"90s",  target:"Quads + Glutes",           note:"Rear foot elevated, upright torso"},
+  {name:"KB Sumo Deadlift",                    sets:"4 × 8",     rest:"90s",  target:"Inner Hamstrings + Glutes",note:"Wide stance, toes out 45°"},
+  {name:"KB Good Morning",                     sets:"3 × 12",    rest:"60s",  target:"Hamstrings + Erectors",    note:"Hinge at hip, soft knee"},
+  {name:"KB Walking Lunge",                    sets:"3 × 12 ea.",rest:"60s",  target:"Quads + Glutes",           note:"Long stride, back knee to floor"},
+];
+
+const LOWER_WOD_POOL = [
+  { format:"FOR TIME — 5 ROUNDS", name:"THUNDER LEGS", rx:"Target: sub 18 min", secs:1500,
+    moves:[{reps:"12",name:"KB Swings",weight:"40 kg"},{reps:"10",name:"KB Goblet Squats",weight:"32 kg"},{reps:"8 ea.",name:"KB Lateral Lunges",weight:"24 kg"},{reps:"6",name:"KB Deadlifts",weight:"44 kg"}]},
+  { format:"EMOM 20 MIN", name:"LEG ENGINE", rx:"4-minute cycle repeated 5x", secs:1200,
+    moves:[{reps:"Min 1:",name:"15 KB Swings @ 40 kg",weight:""},{reps:"Min 2:",name:"10 KB Front Squats @ 28 kg",weight:""},{reps:"Min 3:",name:"10 Step-Ups (ea. leg) @ 24 kg",weight:""},{reps:"Min 4:",name:"8 KB Sumo Deadlifts @ 44 kg",weight:""}]},
+  { format:"AMRAP 18 MIN", name:"SQUAT FACTORY", rx:"RX: 32/24 kg · Goal: 6+ rounds", secs:1080,
+    moves:[{reps:"10",name:"KB Goblet Squat",weight:"32 kg"},{reps:"8 ea.",name:"KB Bulgarian Split Squat",weight:"24 kg"},{reps:"12",name:"KB Swings",weight:"36 kg"},{reps:"10 ea.",name:"KB Walking Lunge",weight:"20 kg"}]},
+  { format:"FOR TIME — 4 ROUNDS", name:"POSTERIOR CHAIN", rx:"Target: sub 16 min", secs:960,
+    moves:[{reps:"10",name:"KB Sumo Deadlift",weight:"44 kg"},{reps:"12",name:"KB Single Leg RDL (ea.)",weight:"28 kg"},{reps:"15",name:"KB Good Mornings",weight:"20 kg"},{reps:"20",name:"KB Swings",weight:"36 kg"}]},
+  { format:"TABATA LADDER", name:"LEG DESTROYER", rx:"Descending 10-8-6-4-2 reps each", secs:1200,
+    moves:[{reps:"10-2",name:"KB Deadlifts",weight:"44 kg"},{reps:"10-2",name:"KB Goblet Squats",weight:"32 kg"},{reps:"10-2",name:"KB Swings",weight:"40 kg"},{reps:"10-2",name:"KB Walking Lunges (ea.)",weight:"24 kg"}]},
+];
+
+const FULLBODY_STRENGTH_POOL = [
+  {name:"KB Turkish Get-Up (TGU)",             sets:"5 × 3 ea.", rest:"90s",  target:"Full Body + Shoulder",     note:"PRIORITY — slow, eye on bell"},
+  {name:"KB Clean + Press (Single Arm)",        sets:"5 × 5 ea.", rest:"75s",  target:"Full Chain: Hips→Shoulder",note:"No pause between clean and press"},
+  {name:"KB Snatch (Single Arm)",              sets:"4 × 6 ea.", rest:"75s",  target:"Posterior Chain + Shoulder",note:"EXPLOSIVE — punch through at top"},
+  {name:"KB Windmill",                         sets:"3 × 6 ea.", rest:"60s",  target:"Obliques + Shoulder",      note:"Narrows waist — key for V-taper"},
+  {name:"KB Renegade Row + Push-Up",           sets:"4 × 6 ea.", rest:"75s",  target:"Lats + Chest + Core",      note:"Row, push-up, row = 1 rep"},
+  {name:"KB Hollow Body Hold (overhead)",      sets:"3 × 30s",   rest:"30s",  target:"Core + Shoulder Endurance",note:"Defines waist line"},
+  {name:"KB Clean (Double KB)",                sets:"5 × 5",     rest:"90s",  target:"Full Posterior + Traps",   note:"Explosive hip drive into rack"},
+  {name:"KB Thruster (Double KB)",             sets:"4 × 8",     rest:"90s",  target:"Full Body — Quads+Delt",   note:"Squat + press in one fluid motion"},
+  {name:"KB Single-Leg Deadlift + Row",        sets:"3 × 8 ea.", rest:"75s",  target:"Hamstrings + Lat",         note:"Balance + strength combined"},
+  {name:"KB Bottoms-Up Carry (30m ea.)",       sets:"3 × 30m",   rest:"60s",  target:"Shoulder Stability + Core",note:"Ultimate shoulder health drill"},
+  {name:"KB Suitcase Carry (30m ea.)",         sets:"3 × 30m",   rest:"45s",  target:"Obliques + Core Stability",note:"Key for waist definition"},
+  {name:"KB Two-Hand Swing to Snatch",         sets:"4 × 8",     rest:"75s",  target:"Full Posterior Chain",     note:"2 swings then 1 snatch = 1 rep"},
+];
+
+const FULLBODY_WOD_POOL = [
+  { format:"AMRAP 18 MIN", name:"THE COMPLEX", rx:"RX: 28/24 kg · Goal: 4+ rounds", secs:1080,
+    moves:[{reps:"3 ea.",name:"KB Snatches",weight:"28 kg"},{reps:"3 ea.",name:"KB Clean + Press",weight:"28 kg"},{reps:"6",name:"KB Swings",weight:"36 kg"},{reps:"6 ea.",name:"Renegade Rows",weight:"24 kg"},{reps:"9",name:"KB Goblet Squats",weight:"28 kg"}]},
+  { format:"FOR TIME", name:"THE GRIND", rx:"3 rounds · Target sub 22 min", secs:1320,
+    moves:[{reps:"5 ea.",name:"KB Turkish Get-Up",weight:"24 kg"},{reps:"10",name:"KB Thrusters",weight:"24 kg"},{reps:"15",name:"KB Swings",weight:"36 kg"},{reps:"10 ea.",name:"KB Renegade Row",weight:"24 kg"},{reps:"200m",name:"KB Farmer Carry",weight:"24 kg ea."}]},
+  { format:"EMOM 20 MIN", name:"FULL SEND", rx:"5 rounds of 4-min cycle", secs:1200,
+    moves:[{reps:"Min 1:",name:"5 KB Snatches (ea.) @ 24 kg",weight:""},{reps:"Min 2:",name:"8 KB Thrusters @ 24 kg",weight:""},{reps:"Min 3:",name:"6 ea. Renegade Row @ 24 kg",weight:""},{reps:"Min 4:",name:"12 KB Swings @ 36 kg",weight:""}]},
+  { format:"FOR TIME — CHIPPER", name:"ALL IN", rx:"One shot, no repeats · Sub 28 min", secs:1680,
+    moves:[{reps:"30",name:"KB Swings",weight:"36 kg"},{reps:"20",name:"KB Thrusters",weight:"24 kg"},{reps:"10 ea.",name:"KB Snatches",weight:"24 kg"},{reps:"10 ea.",name:"KB Turkish Get-Up",weight:"20 kg"},{reps:"20 ea.",name:"KB Renegade Row",weight:"20 kg"},{reps:"30",name:"KB Goblet Squats",weight:"28 kg"}]},
+  { format:"AMRAP 20 MIN", name:"TOTAL ATHLETE", rx:"RX: 28/24 kg · Goal: 4 rounds", secs:1200,
+    moves:[{reps:"3 ea.",name:"KB TGU",weight:"24 kg"},{reps:"6",name:"KB Clean + Press (ea.)",weight:"24 kg"},{reps:"9",name:"KB Thrusters",weight:"20 kg"},{reps:"12",name:"KB Swings",weight:"32 kg"},{reps:"15",name:"KB Goblet Squats",weight:"24 kg"}]},
+];
+
+const SAT_STRENGTH_POOL = [
+  {name:"KB Windmill",                         sets:"3 × 8 ea.", rest:"45s",  target:"Obliques + Core",          note:"Core finisher — after WOD"},
+  {name:"KB Suitcase Carry (30m ea.)",         sets:"3 × 30m",   rest:"30s",  target:"Obliques + Core Stability",note:"Creates waist definition"},
+  {name:"KB Ab Rollout (horns on floor)",      sets:"3 × 10",    rest:"45s",  target:"Upper + Lower Abs",        note:"Hollow body at extension"},
+  {name:"Hanging Leg Raise",                   sets:"3 × 12–15", rest:"30s",  target:"Lower Abs",                note:"Control the negative"},
+  {name:"KB Hollow Body Hold",                 sets:"3 × 30s",   rest:"20s",  target:"Full Core",                note:"Arms and legs off floor"},
+  {name:"KB Russian Twist",                    sets:"3 × 20",    rest:"30s",  target:"Obliques",                 note:"Feet off floor, rotate fully"},
+  {name:"KB Pallof Press (anchor KB)",         sets:"3 × 10 ea.",rest:"45s",  target:"Anti-Rotation Core",       note:"Resist rotation — builds strong waist"},
+  {name:"KB Plank Pull-Through",               sets:"3 × 10 ea.",rest:"30s",  target:"Core + Obliques",          note:"Plank position, drag KB under body"},
+];
+
+const SAT_WOD_POOL = [
+  { format:"FOR TIME — CHIPPER", name:"THE DORITO", rx:"Complete in order · Target: sub 30 min", secs:2100,
+    moves:[{reps:"50",name:"KB Swings",weight:"32 kg"},{reps:"40",name:"KB Goblet Squats",weight:"24 kg"},{reps:"30",name:"KB Push Press (15 ea.)",weight:"24 kg"},{reps:"20",name:"Pull-Ups (strict)",weight:"BW"},{reps:"15",name:"KB Clean + Press (ea.)",weight:"24 kg"},{reps:"10",name:"KB Turkish Get-Ups (5 ea.)",weight:"20 kg"},{reps:"5 ea.",name:"KB Snatches",weight:"28 kg"}]},
+  { format:"FOR TIME — CHIPPER", name:"THE V-TAPER", rx:"Complete in order · Target: sub 28 min", secs:1980,
+    moves:[{reps:"40",name:"KB Swings",weight:"36 kg"},{reps:"30",name:"KB Push Press (ea.)",weight:"24 kg"},{reps:"30",name:"KB Rows (ea.)",weight:"28 kg"},{reps:"20",name:"KB Goblet Squats",weight:"32 kg"},{reps:"20",name:"Pull-Ups",weight:"BW"},{reps:"10",name:"KB Thrusters",weight:"24 kg"},{reps:"10 ea.",name:"KB TGU",weight:"20 kg"}]},
+  { format:"AMRAP 25 MIN", name:"SATURDAY GRIND", rx:"As many rounds as possible", secs:1500,
+    moves:[{reps:"10",name:"KB Swings",weight:"36 kg"},{reps:"8",name:"Pull-Ups",weight:"BW"},{reps:"6 ea.",name:"KB Snatches",weight:"24 kg"},{reps:"8",name:"KB Thrusters",weight:"24 kg"},{reps:"10 ea.",name:"KB Renegade Row",weight:"20 kg"}]},
+  { format:"FOR TIME — LADDER", name:"BIG BELL LADDER", rx:"21-15-9 reps of each", secs:1800,
+    moves:[{reps:"21-15-9",name:"KB Swings",weight:"40 kg"},{reps:"21-15-9",name:"KB Push Press (ea.)",weight:"24 kg"},{reps:"21-15-9",name:"KB Goblet Squats",weight:"32 kg"},{reps:"21-15-9",name:"KB Rows (ea.)",weight:"28 kg"},{reps:"21-15-9",name:"Pull-Ups",weight:"BW"}]},
+  { format:"FOR TIME — CHIPPER", name:"THE IRON HOUR", rx:"One chance · Target sub 32 min", secs:2100,
+    moves:[{reps:"60",name:"KB Swings",weight:"32 kg"},{reps:"40",name:"KB Push Press (ea.)",weight:"20 kg"},{reps:"30",name:"Pull-Ups",weight:"BW"},{reps:"20",name:"KB Thrusters",weight:"20 kg"},{reps:"10 ea.",name:"KB Snatches",weight:"24 kg"},{reps:"5 ea.",name:"KB Turkish Get-Ups",weight:"20 kg"}]},
+];
+
+// ─── WORKOUT BUILDER ─────────────────────────────────────────────────────────
+// Called with week number — returns the 5 workouts for that week
+// Each day uses a different seed offset so exercises are independent per day
+
+function buildWeekWorkouts(week) {
+  // seed = week * 100 + dayOffset, so every week+day combo is unique
+  function pick(pool, n, seedOffset) {
+    return seededPick(pool, n, week * 100 + seedOffset).map((e, i) => ({...e, id: `e_${seedOffset}_${i}`}));
+  }
+  function pickOne(pool, seedOffset) {
+    const rng = seededRand(week * 100 + seedOffset);
+    const idx = Math.floor(rng() * pool.length);
+    return pool[idx];
+  }
+
+  return {
+    0: { day:"MON", title:"PUSH",      subtitle:"Shoulder Priority",  badge:"Delts · Chest · Triceps",        color:"#b8d44a",
+         strength: pick(PUSH_STRENGTH_POOL, 6, 10),     wod: pickOne(PUSH_WOD_POOL, 11) },
+    1: { day:"TUE", title:"PULL",      subtitle:"Lat Width Priority", badge:"Back · Rear Delts · Biceps",     color:"#3dbf8a",
+         strength: pick(PULL_STRENGTH_POOL, 6, 20),     wod: pickOne(PULL_WOD_POOL, 21) },
+    2: { day:"WED", title:"LOWER",     subtitle:"KB Legs + Metcon",   badge:"Quads · Hamstrings · Glutes",    color:"#e07a1a",
+         strength: pick(LOWER_STRENGTH_POOL, 6, 30),    wod: pickOne(LOWER_WOD_POOL, 31) },
+    3: null,
+    4: { day:"FRI", title:"FULL BODY", subtitle:"KB Complex Day",     badge:"Total Body · Hypertrophy",       color:"#d44a2a",
+         strength: pick(FULLBODY_STRENGTH_POOL, 6, 40), wod: pickOne(FULLBODY_WOD_POOL, 41) },
+    5: { day:"SAT", title:"LONG WOD",  subtitle:"Saturday Chipper",   badge:"Full Body · Max Burn",           color:"#b8d44a",
+         strength: pick(SAT_STRENGTH_POOL, 4, 50),      wod: pickOne(SAT_WOD_POOL, 51) },
+    6: null,
+  };
+}
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
 const DAY_NAMES = ["MON","TUE","WED","THU","FRI","SAT","SUN"];
-
-// ─── STATE ───────────────────────────────────────────────────────────────────
 const jsDay = new Date().getDay();
 const todayIdx = jsDay === 0 ? 6 : jsDay - 1;
 
+// Get current week number of year (1-52) — used to auto-advance on Mondays
+function getISOWeek() {
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + 4 - (d.getDay()||7));
+  const yearStart = new Date(d.getFullYear(),0,1);
+  return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+}
+
+// Load persisted week or auto-detect from stored start week
+function getInitialWeek() {
+  try {
+    const stored = localStorage.getItem("vtaper_program_week");
+    if (stored) return Math.min(10, Math.max(1, parseInt(stored)));
+  } catch {}
+  return 1;
+}
+
 let state = {
   selectedDay: todayIdx,
-  week: 1,
-  tab: "strength",   // "strength" | "wod"
-  checks: {},        // { id: bool }
+  week: getInitialWeek(),
+  tab: "strength",
+  checks: {},
   score: "",
   scoreSaved: false,
   timerSecs: 0,
   timerRunning: false,
   timerInterval: null,
+  weekWorkouts: null,  // built per-week
+  showNewWeekBanner: false,
 };
+
+// Build workouts for current week
+function buildCurrentWeek() {
+  state.weekWorkouts = buildWeekWorkouts(state.week);
+}
 
 // ─── STORAGE ─────────────────────────────────────────────────────────────────
 function checksKey(d,w){ return `vtaper_c_d${d}_w${w}`; }
-function scoreKey(d,w){ return `vtaper_s_d${d}_w${w}`; }
+function scoreKey(d,w){  return `vtaper_s_d${d}_w${w}`; }
 
 function loadChecks(){
-  try {
-    const raw = localStorage.getItem(checksKey(state.selectedDay, state.week));
-    state.checks = raw ? JSON.parse(raw) : {};
-  } catch { state.checks = {}; }
+  try { state.checks = JSON.parse(localStorage.getItem(checksKey(state.selectedDay, state.week))||"{}"); }
+  catch { state.checks = {}; }
 }
 function saveChecks(){
   try { localStorage.setItem(checksKey(state.selectedDay, state.week), JSON.stringify(state.checks)); } catch {}
 }
 function loadScore(){
-  try { state.score = localStorage.getItem(scoreKey(state.selectedDay, state.week)) || ""; } catch { state.score = ""; }
+  try { state.score = localStorage.getItem(scoreKey(state.selectedDay, state.week)) || ""; }
+  catch { state.score = ""; }
 }
 function saveScore(){
   try { localStorage.setItem(scoreKey(state.selectedDay, state.week), state.score); } catch {}
 }
+function saveWeek(){
+  try { localStorage.setItem("vtaper_program_week", String(state.week)); } catch {}
+}
 
 // ─── TIMER ───────────────────────────────────────────────────────────────────
 function timerFmt(s){
-  const m = String(Math.floor(s/60)).padStart(2,"0");
-  const sc = String(s%60).padStart(2,"0");
-  return `${m}:${sc}`;
+  return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
 }
 function initTimer(){
   clearInterval(state.timerInterval);
   state.timerInterval = null;
   state.timerRunning = false;
-  const w = WORKOUTS[state.selectedDay];
+  const w = state.weekWorkouts[state.selectedDay];
   state.timerSecs = w ? w.wod.secs : 0;
 }
 function toggleTimer(){
-  if(state.timerSecs === 0){ return; }
+  if(state.timerSecs === 0) return;
   if(state.timerRunning){
     clearInterval(state.timerInterval);
     state.timerRunning = false;
@@ -458,7 +374,7 @@ function toggleTimer(){
         state.timerRunning = false;
       }
       render();
-    },1000);
+    }, 1000);
     render();
   }
 }
@@ -466,7 +382,7 @@ function resetTimer(){
   clearInterval(state.timerInterval);
   state.timerInterval = null;
   state.timerRunning = false;
-  const w = WORKOUTS[state.selectedDay];
+  const w = state.weekWorkouts[state.selectedDay];
   state.timerSecs = w ? w.wod.secs : 0;
   render();
 }
@@ -481,39 +397,33 @@ function selectDay(d){
   render();
 }
 function setWeek(w){
+  clearInterval(state.timerInterval);
+  state.timerInterval = null;
+  state.timerRunning = false;
   state.week = Math.min(10, Math.max(1, w));
+  saveWeek();
+  buildCurrentWeek();
+  state.tab = "strength";
   loadChecks();
   loadScore();
+  const wk = state.weekWorkouts[state.selectedDay];
+  state.timerSecs = wk ? wk.wod.secs : 0;
   render();
 }
-function setTab(t){
-  state.tab = t;
-  render();
-}
-function toggleCheck(id){
-  state.checks[id] = !state.checks[id];
-  saveChecks();
-  render();
-}
-function setScore(v){
-  state.score = v;
-}
-function doSaveScore(){
-  saveScore();
-  state.scoreSaved = true;
-  render();
-  setTimeout(()=>{ state.scoreSaved = false; render(); }, 2000);
-}
+function setTab(t){ state.tab = t; render(); }
+function toggleCheck(id){ state.checks[id] = !state.checks[id]; saveChecks(); render(); }
+function setScore(v){ state.score = v; }
+function doSaveScore(){ saveScore(); state.scoreSaved = true; render(); setTimeout(()=>{ state.scoreSaved = false; render(); }, 2000); }
 
-// ─── RENDER ───────────────────────────────────────────────────────────────────
+// ─── RENDER ──────────────────────────────────────────────────────────────────
 function render(){
   const app = document.getElementById("app");
-  const workout = WORKOUTS[state.selectedDay];
+  const workout = state.weekWorkouts[state.selectedDay];
   const color = workout?.color || "#5e7a5a";
 
   const allIds = workout ? [
     ...workout.strength.map(e=>e.id),
-    ...workout.wod.moves.map(m=>m.id)
+    ...workout.wod.moves.map((m,i)=>`wm_${i}`)
   ] : [];
   const checkedCount = allIds.filter(id=>state.checks[id]).length;
   const total = allIds.length;
@@ -522,13 +432,14 @@ function render(){
   const timerTotal = workout ? workout.wod.secs : 1;
   const timerPct = 1 - state.timerSecs / timerTotal;
 
+  // Phase label
+  const phase = state.week <= 3 ? "FOUNDATION" : state.week <= 7 ? "INTENSIFY" : "SHRED";
+  const phaseColor = state.week <= 3 ? "#3dbf8a" : state.week <= 7 ? "#b8d44a" : "#d44a2a";
+
   app.innerHTML = `
   <div class="status-bar"></div>
-
-  <!-- glow -->
   <div style="position:fixed;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;
-    background:radial-gradient(circle,${color}18 0%,transparent 70%);pointer-events:none;
-    transition:background .5s;"></div>
+    background:radial-gradient(circle,${color}18 0%,transparent 70%);pointer-events:none;transition:background .5s;"></div>
 
   <!-- HEADER -->
   <div class="header">
@@ -547,6 +458,7 @@ function render(){
           <button class="week-btn" onclick="setWeek(${state.week+1})">›</button>
         </div>
         <div class="week-of">OF 10</div>
+        <div class="shuffle-badge" style="color:${phaseColor};background:${phaseColor}18;border:1px solid ${phaseColor}30">${phase}</div>
       </div>
     </div>
 
@@ -564,9 +476,9 @@ function render(){
   <div class="day-scroll">
     ${DAY_NAMES.map((name,i)=>{
       const isToday = i===todayIdx;
-      const hasW = !!WORKOUTS[i];
+      const hasW = !!state.weekWorkouts[i];
       const isSel = i===state.selectedDay;
-      const dc = WORKOUTS[i]?.color || "#2a3a28";
+      const dc = state.weekWorkouts[i]?.color || "#2a3a28";
       return `<button class="day-btn" onclick="selectDay(${i})"
         style="border-color:${isSel?dc:isToday?"rgba(255,255,255,.15)":"transparent"};
                background:${isSel?dc+"18":"rgba(255,255,255,.03)"}">
@@ -586,10 +498,17 @@ function render(){
       <div class="rest-text">Recovery is the rep.<br>Sleep 8–9 hours.<br>Eat your protein.<br>Come back stronger.</div>
     </div>` : `
 
-    <!-- badge -->
+    <!-- new week shuffle banner -->
+    <div class="new-week-banner">
+      <span style="font-size:18px">🔀</span>
+      <div class="new-week-text">
+        Week ${state.week} workout — shuffled fresh.<br>
+        <span style="color:#5e7a5a">Changes every Monday automatically.</span>
+      </div>
+    </div>
+
     <div class="badge" style="color:${color};border-color:${color}40;background:${color}10">${workout.badge}</div>
 
-    <!-- tabs -->
     <div class="tabs">
       ${[{k:"strength",l:"💪 Strength"},{k:"wod",l:"⏱ WOD"}].map(t=>`
       <button class="tab-btn" onclick="setTab('${t.k}')"
@@ -607,10 +526,9 @@ function render(){
       <div class="section-label">STRENGTH BLOCK — tap to check off</div>
       ${workout.strength.map(e=>`
       <div class="ex-row ${state.checks[e.id]?"done":""}" onclick="toggleCheck('${e.id}')">
-        <div class="checkbox"
-          style="border:${state.checks[e.id]?"none":"2px solid rgba(255,255,255,.25)"};
-                 background:${state.checks[e.id]?color:"transparent"};
-                 box-shadow:${state.checks[e.id]?`0 0 12px ${color}55`:"none"}">
+        <div class="checkbox" style="border:${state.checks[e.id]?"none":"2px solid rgba(255,255,255,.25)"};
+          background:${state.checks[e.id]?color:"transparent"};
+          box-shadow:${state.checks[e.id]?`0 0 12px ${color}55`:"none"}">
           ${state.checks[e.id]?`<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}
         </div>
         <div style="flex:1;min-width:0">
@@ -638,7 +556,6 @@ function render(){
         <div class="wod-rx">${workout.wod.rx}</div>
       </div>
 
-      <!-- TIMER -->
       <div class="timer-block" style="border:1px solid ${color}30">
         <div class="timer-display">
           <div class="timer-num" style="color:${state.timerSecs<60?"#d44a2a":"#f0ede8"}">${timerFmt(state.timerSecs)}</div>
@@ -649,8 +566,7 @@ function render(){
         </div>
         <div class="timer-btns">
           <button class="timer-start" onclick="toggleTimer()"
-            style="background:${state.timerRunning?"rgba(212,74,42,.2)":color};
-                   color:${state.timerRunning?"#d44a2a":"#000"}">
+            style="background:${state.timerRunning?"rgba(212,74,42,.2)":color};color:${state.timerRunning?"#d44a2a":"#000"}">
             ${state.timerRunning?"PAUSE":"START"}
           </button>
           <button class="timer-reset" onclick="resetTimer()">RESET</button>
@@ -658,22 +574,23 @@ function render(){
       </div>
 
       <div class="section-label">MOVEMENTS — tap to check off</div>
-      ${workout.wod.moves.map(m=>`
-      <div class="move-row ${state.checks[m.id]?"done":""}" onclick="toggleCheck('${m.id}')">
-        <div class="checkbox"
-          style="border:${state.checks[m.id]?"none":"2px solid rgba(255,255,255,.2)"};
-                 background:${state.checks[m.id]?color:"transparent"};
-                 box-shadow:${state.checks[m.id]?`0 0 12px ${color}55`:"none"};
-                 border-radius:8px;width:26px;height:26px;flex-shrink:0;
-                 display:flex;align-items:center;justify-content:center">
-          ${state.checks[m.id]?`<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}
+      ${workout.wod.moves.map((m,i)=>{
+        const mid = `wm_${i}`;
+        return `
+      <div class="move-row ${state.checks[mid]?"done":""}" onclick="toggleCheck('${mid}')">
+        <div class="checkbox" style="border:${state.checks[mid]?"none":"2px solid rgba(255,255,255,.2)"};
+          background:${state.checks[mid]?color:"transparent"};
+          box-shadow:${state.checks[mid]?`0 0 12px ${color}55`:"none"};
+          border-radius:8px;width:26px;height:26px;flex-shrink:0;
+          display:flex;align-items:center;justify-content:center">
+          ${state.checks[mid]?`<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7L5.5 10L11.5 4" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}
         </div>
         <div class="move-reps" style="color:${color}">${m.reps}</div>
         <div style="flex:1">
           <div class="move-name">${m.name}</div>
           ${m.weight&&m.weight!=="BW"?`<div class="move-weight">${m.weight}</div>`:""}
         </div>
-      </div>`).join("")}
+      </div>`;}).join("")}
 
       <div class="score-section">
         <div class="section-label">LOG YOUR SCORE</div>
@@ -690,11 +607,33 @@ function render(){
       </div>
     </div>`}
   `}
-  </div>
-  `;
+  </div>`;
 }
 
-// ─── INIT ────────────────────────────────────────────────────────────────────
+// ─── AUTO-ADVANCE WEEK ON MONDAYS ─────────────────────────────────────────────
+// If today is Monday and the stored ISO week is newer than last time app ran,
+// increment the program week automatically
+function checkWeekAdvance() {
+  try {
+    const isoWeek = getISOWeek();
+    const lastISO = parseInt(localStorage.getItem("vtaper_last_iso_week") || "0");
+    if (isoWeek !== lastISO && jsDay === 1) { // 1 = Monday in JS
+      // Advance program week by 1 if not already at 10
+      const currentProgramWeek = parseInt(localStorage.getItem("vtaper_program_week") || "1");
+      if (currentProgramWeek < 10) {
+        const newWeek = currentProgramWeek + 1;
+        localStorage.setItem("vtaper_program_week", String(newWeek));
+        state.week = newWeek;
+      }
+      localStorage.setItem("vtaper_last_iso_week", String(isoWeek));
+    }
+  } catch {}
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+checkWeekAdvance();
+state.week = getInitialWeek();
+buildCurrentWeek();
 loadChecks();
 loadScore();
 initTimer();
